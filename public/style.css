@@ -24,6 +24,8 @@ header {
   display: flex;
   align-items: center;
   gap: 10px;
+  color: white;
+  text-decoration: none;
 }
 
 .logo img {
@@ -43,10 +45,13 @@ nav ul {
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-nav a {
+nav a,
+.nav-button {
   color: white;
   text-decoration: none;
   font-size: 18px;
@@ -55,7 +60,7 @@ nav a {
 }
 
 nav a:hover,
-nav a.active {
+.nav-button:hover {
   background-color: #d9ed92;
   color: #1b4d3e;
 }
@@ -90,14 +95,13 @@ a {
 }
 
 .stadiums {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
 .card {
   background-color: white;
-  width: calc(33.33% - 14px);
   border: 1px solid #dddddd;
   border-radius: 10px;
   padding: 15px;
@@ -189,9 +193,90 @@ footer a {
   color: #d9ed92;
 }
 
+.card img {
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.card a:hover img,
+.card a:focus img {
+  transform: scale(1.02);
+  filter: brightness(1.08);
+}
+
+#slide-caption {
+  margin-top: 0;
+  color: #36584d;
+}
+
+button,
+.button {
+  display: inline-block;
+  background-color: #1b4d3e;
+  color: white;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  background-color: #12392e;
+}
+
+[hidden] {
+  display: none;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  background-color: white;
+  color: #222222;
+  border: 1px solid #77887d;
+  padding: 7px;
+  border-radius: 5px;
+  max-width: 100%;
+  font: inherit;
+}
+
+.form-panel {
+  max-width: 480px;
+  padding: 15px;
+  border: 1px solid #dddddd;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.form-panel input:not([type="hidden"]),
+.form-panel select,
+.form-panel textarea {
+  display: block;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.error {
+  color: #a52424;
+}
+
 @media (max-width: 900px) {
-  .card {
-    width: calc(50% - 10px);
+  .stadiums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -203,10 +288,12 @@ footer a {
   }
 
   nav ul {
+    justify-content: center;
     gap: 5px;
   }
 
-  nav a {
+  nav a,
+  .nav-button {
     font-size: 16px;
   }
 
@@ -218,7 +305,7 @@ footer a {
     font-size: 28px;
   }
 
-  .card {
-    width: 100%;
+  .stadiums {
+    grid-template-columns: 1fr;
   }
 }
