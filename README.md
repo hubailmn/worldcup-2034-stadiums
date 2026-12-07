@@ -2,6 +2,13 @@
 
 A web development group project about the stadiums planned for the 2034 FIFA World Cup in Saudi Arabia.
 
+## Features
+
+- **Stadium Explorer:** Browse all 15 stadiums with search and filtering by stadium name or host city.
+- **Tournament Rounds:** View tournament stages and the proposed host cities list.
+- **User Bookings:** Register, log in, book stadium visits, and manage or cancel reservations.
+- **Admin Dashboard:** Full CRUD management (add, edit, delete) for stadium records using prepared SQL statements.
+
 ## Run locally
 
 Use PHP 8.3 or newer with `mysqli` and `mbstring`, plus MySQL. Start MySQL and run these commands from the project folder:
