@@ -20,6 +20,9 @@
       <li><a href="rounds.php">Rounds</a></li>
       <li><a href="about.php">About</a></li>
       <li><a href="dashboard.php">Dashboard</a></li>
+      <?php if (!empty($_SESSION['is_admin'])) { ?>
+        <li><a href="dashboard.php#bookings">All bookings</a></li>
+      <?php } ?>
       <?php if (isset($_SESSION['user_id'])) { ?>
         <li><a href="bookings.php">My bookings</a></li>
         <li>

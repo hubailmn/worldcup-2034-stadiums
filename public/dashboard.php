@@ -23,6 +23,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $stadiums = $mysqli->query('SELECT id, name, city, capacity, description FROM stadiums ORDER BY id');
+$allBookings = null;
+if (!empty($_SESSION['is_admin'])) {
+    $allBookings = $mysqli->query(
+        'SELECT bookings.id, users.email, stadiums.name, bookings.visit_date
+         FROM bookings
+         JOIN users ON bookings.user_id = users.id
+         JOIN stadiums ON bookings.stadium_id = stadiums.id
+         ORDER BY bookings.visit_date DESC, bookings.id DESC'
+    );
+}
 $pageTitle = 'Stadium dashboard';
 require __DIR__ . '/../src/header.php';
 ?>
@@ -71,4 +81,36 @@ require __DIR__ . '/../src/header.php';
     </tbody>
   </table>
 </div>
+<?php if ($allBookings !== null) { ?>
+  <section id="bookings">
+    <h2>All bookings</h2>
+    <?php if ($allBookings->num_rows === 0) { ?>
+      <p>No bookings have been made yet.</p>
+    <?php } else { ?>
+      <div class="table-box">
+        <table>
+          <caption>Bookings across all accounts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Booking ID</th>
+              <th scope="col">Account email</th>
+              <th scope="col">Stadium</th>
+              <th scope="col">Visit date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <?php while ($booking = $allBookings->fetch_assoc()) { ?>
+              <tr>
+                <td><?= h($booking['id']) ?></td>
+                <td><?= h($booking['email']) ?></td>
+                <td><?= h($booking['name']) ?></td>
+                <td><?= h($booking['visit_date']) ?></td>
+              </tr>
+            <?php } ?>
+          </tbody>
+        </table>
+      </div>
+    <?php } ?>
+  </section>
+<?php } ?>
 <?php require __DIR__ . '/../src/footer.php'; ?>
