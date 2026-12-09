@@ -13,7 +13,7 @@ require __DIR__ . '/../src/header.php';
       <h2>Team Members</h2>
       <ul>
         <li><b>Aseel Basardah</b> - Site structure, page template, content, images and report</li>
-        <li><b>Mohammad Al Hubail</b> - JavaScript & Search</li>
+        <li><b>Mohammad Al Hubail</b> - JavaScript & Search and report</li>
         <li><b>Mohammad Jamal allayl</b> - CSS & Responsive Design</li>
         <li><b>Rashad Abdulkareem Abed</b> - PHP & MySQL</li>
       </ul>
