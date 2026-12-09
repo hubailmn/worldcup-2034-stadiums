@@ -1,6 +1,6 @@
 # World Cup 2034 Stadiums
 
-A web development group project about the stadiums planned for the 2034 FIFA World Cup in Saudi Arabia.
+A website for exploring the stadiums planned for the 2034 FIFA World Cup in Saudi Arabia and booking stadium visits.
 
 ## Features
 
@@ -8,6 +8,7 @@ A web development group project about the stadiums planned for the 2034 FIFA Wor
 - **Tournament Rounds:** View tournament stages and the proposed host cities list.
 - **User Bookings:** Register, log in, book stadium visits, and manage or cancel reservations.
 - **Admin Dashboard:** Full CRUD management (add, edit, delete) for stadium records using prepared SQL statements.
+- **Booking Overview:** Administrators can view bookings across all accounts, including account email, stadium, and visit date.
 
 ## Run locally
 
@@ -19,32 +20,30 @@ php -S 127.0.0.1:8000 -t public
 ```
 
 Open <http://127.0.0.1:8000>. Add `-p` to the MySQL command if your account has a password.
-The PHP connection defaults to the Lab 10 setup (local MySQL, user `root`, no password).
+The PHP connection defaults to local MySQL, user `root`, and no password for local development.
 Set `DB_HOST`, `DB_USER`, `DB_PASS`, and `DB_NAME` in the server environment for other setups.
 
 `database.sql` sets up 15 stadiums, accounts, and bookings. It also refreshes the updated fields of any
 original starter stadiums that still use the original values.
 
-## Demonstration
+## Using the website
 
 - Open the home page, search by stadium or city, click **Quick details**, then open a stadium page.
 - Open **Rounds** for both required tables and the list of proposed host cities.
-- Create an account, log in, and save a demo booking from a stadium page. Saved bookings can be canceled from **My bookings**.
-- To demonstrate stadium insert, update, and delete, create a regular account, then promote that account in MySQL.
+- Create an account, log in, and book a visit from a stadium page. Saved bookings can be canceled from **My bookings**.
+- To manage stadiums and view all bookings, create a regular account, then promote that account in MySQL.
   Use the email you registered with:
 
   ```sql
   UPDATE stadiums2034.users SET is_admin = 1 WHERE email = 'your-email@example.com';
   ```
 
-  Sign out and back in, then use **Dashboard**. Add, edit, and delete a sample stadium to keep the 15 supplied records for grading.
+  Sign out and back in, then use **Dashboard** to manage stadiums or **All bookings** to view reservations across all accounts.
 
 The main pages are `index.php`, `stadium.php?id=…`, `rounds.php`, `about.php`, `login.php`,
 `register.php`, `bookings.php`, and `dashboard.php`. PHP uses shared header and footer files.
-The dashboard uses the same prepared MySQL queries and HTML forms used in Lab 10. JavaScript uses DOM events
-and form validation from Lecture 6. CSS uses Flexbox, Grid, media queries, and hover effects from Labs 7 and 7 Part 2.
-
-For the Blackboard code ZIP, include `public/`, `src/`, `database.sql`, and this README.
+Database access uses prepared MySQL queries for user-supplied values. JavaScript provides DOM interactions
+and form validation. CSS uses Flexbox, Grid, media queries, and hover effects.
 
 ## Production deployment
 

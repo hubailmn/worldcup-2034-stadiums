@@ -6,7 +6,7 @@ require __DIR__ . '/../src/header.php';
 ?>
     <section>
       <h1>About Us</h1>
-      <p>We are students in the Web Development course. We made this website as our team project about the stadiums of the 2034 World Cup in Saudi Arabia.</p>
+      <p>Explore the stadiums proposed for the 2034 World Cup in Saudi Arabia, learn about their host cities, and save your stadium visits.</p>
     </section>
 
     <section>

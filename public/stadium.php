@@ -32,6 +32,6 @@ require __DIR__ . '/../src/header.php';
   <li><strong>Project status:</strong> <?= h($stadium['status']) ?></li>
   <li><strong>Proposed rounds:</strong> <?= h($stadium['rounds']) ?></li>
 </ul>
-<p><a class="button" href="bookings.php?stadium=<?= $id ?>">Make a demo booking</a></p>
+<p><a class="button" href="bookings.php?stadium=<?= $id ?>">Book a visit</a></p>
 <p><a href="about.php#sources">Sources and venue updates</a></p>
 <?php require __DIR__ . '/../src/footer.php'; ?>

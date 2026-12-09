@@ -1,5 +1,5 @@
 <?php
-// Same mysqli connection used in Lab 10. Set environment variables for a different MySQL setup.
+// Configure the MySQL connection through the server environment.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 try {

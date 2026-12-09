@@ -67,7 +67,6 @@ $pageTitle = 'My bookings';
 require __DIR__ . '/../src/header.php';
 ?>
 <h1>My bookings</h1>
-<p class="note">Demo bookings are saved to your account for this class project. No tickets or payments are issued.</p>
 <?php if (isset($_GET['saved'])) { ?>
   <p role="status">Booking saved.</p>
 <?php } ?>
